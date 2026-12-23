@@ -2,8 +2,8 @@
 Contributors: wpcodefactory, anbinder, karzin, omardabbas
 Tags: woocommerce, shipping, woocommerce shipping, conditional shipping, shipping method
 Requires at least: 4.4
-Tested up to: 7.1
-Stable tag: 2.2.1
+Tested up to: 7.2
+Stable tag: 2.3.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -28,10 +28,29 @@ You can set these conditions for shipping methods:
 * Require or Exclude **Product Tags**
 * Require or Exclude **Product Shipping Classes**
 * Require or Exclude **Date/Time**
+* Minimum or Maximum **Cart Weight**
+* Minimum or Maximum **Cart Quantity**
+* Require or Exclude **Countries**, **States** and **Postcodes**
+* Require or Exclude **Coupons**
+
+### &#128666; More Options ###
+
+* **Free shipping:** hide other shipping methods when free shipping is available. You can keep local pickup and any other methods you choose.
+* **Message:** write your own message for customers who have no shipping method available.
+* **Checkout check:** the conditions are checked again when the order is placed, on the classic checkout and on the Checkout block.
 
 ### &#127942; Premium Version ###
 
 [WPFactory Conditional Shipping for WooCommerce Pro](https://wpfactory.com/item/conditional-shipping-for-woocommerce/) allows you to set conditions on **per shipping instance** basis. For example, if you want to set different conditions for different "Flat rate" method instances in different or same shipping zones.
+
+With the Pro version you can also:
+
+* **Change shipping prices** by rules: increase, decrease or set the price when your conditions match.
+* **Change shipping method titles** by rules.
+* Set conditions for the **package volume** and the **longest side** of a product.
+* Set conditions for products **in stock** or **on backorder**.
+* Set conditions for **new and returning customers**, number of paid orders and **customer emails**.
+* Use the **rule tester** to see on your own cart and checkout pages why each shipping method is shown or hidden.
 
 ### &#128472; Feedback ###
 
@@ -41,6 +60,7 @@ You can set these conditions for shipping methods:
 ### &#8505; More ###
 
 * The plugin is **"High-Performance Order Storage (HPOS)"** compatible.
+* The plugin is compatible with the **Cart and Checkout blocks**.
 
 == Installation ==
 
@@ -49,6 +69,30 @@ You can set these conditions for shipping methods:
 3. Start by visiting plugin settings at "WPFactory > Conditional Shipping".
 
 == Changelog ==
+
+= 2.3.0 - 23/12/2026 =
+* Feature - "Cart Weight", "Cart Quantity", "Countries", "States", "Postcodes" and "Coupons" sections added.
+* Feature - "Free Shipping" section added: hide other shipping methods when free shipping is available.
+* Feature - General - "No shipping methods message" option added.
+* Feature - Pro - "Prices and Titles" section added: change shipping prices and titles by rules.
+* Feature - Pro - "Package Size", "Stock", "Customer Orders" and "Customer Emails" sections added.
+* Feature - Pro - "Rule tester" option added.
+* Fix - Block checkout - Conditions are now checked when the order is placed.
+* Fix - Block checkout - "Additional notices" are now shown on the Cart and Checkout blocks.
+* Fix - Cities - Billing city is used when "Ship to a different address?" is not ticked.
+* Fix - Cities - City lists saved in WordPress 7.2 now work on Windows servers.
+* Fix - Shipping methods in open carts are updated after the plugin settings are saved, when a date/time range starts or ends, and when the payment method is changed.
+* Fix - Payment Gateways - Shipping rates of all customers are no longer recalculated on every page load.
+* Fix - "Use shipping instances" option is no longer reset when settings are saved in the free version.
+* Fix - Date/Time - Weekend example corrected.
+* Dev - General - "Require all: one match per product", "Check all user roles" and "City names with accents" options added (all disabled by default).
+* Dev - Admin - Warnings added for values that cannot work.
+* Dev - Users - Customer search is used in stores with more than 500 users.
+* Dev - Pro - Shipping instances - Pickup locations of the block checkout added.
+* Dev - Cart and Checkout blocks compatibility declared.
+* Dev - WPFactory Cross-Selling - Library updated (to v1.2.4).
+* Dev - WPFactory Key Manager - Library updated (to v1.1.2).
+* Tested up to: 7.2.
 
 = 2.2.1 - 23/11/2026 =
 * WC tested up to: 11.3.

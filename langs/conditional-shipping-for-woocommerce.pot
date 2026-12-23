@@ -2,21 +2,21 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Conditional Shipping for WooCommerce: Restrict Shipping Options by Anything 2.2.1\n"
+"Project-Id-Version: Conditional Shipping for WooCommerce: Restrict Shipping Options by Anything 2.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/conditional-shipping-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-23T12:21:50+00:00\n"
+"POT-Creation-Date: 2026-12-23T10:49:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: conditional-shipping-for-woocommerce\n"
 
 #. Plugin Name of the plugin
 #: conditional-shipping-for-woocommerce.php
-#: includes/class-alg-wc-cs.php:240
+#: includes/class-alg-wc-cs.php:245
 msgid "Conditional Shipping for WooCommerce: Restrict Shipping Options by Anything"
 msgstr ""
 
@@ -27,7 +27,7 @@ msgstr ""
 
 #. Description of the plugin
 #: conditional-shipping-for-woocommerce.php
-#: includes/settings/class-alg-wc-cs-settings-general.php:125
+#: includes/settings/class-alg-wc-cs-settings-general.php:150
 msgid "Set conditions for WooCommerce shipping methods to show up."
 msgstr ""
 
@@ -173,180 +173,672 @@ msgstr ""
 msgid "Exclude Date/Time"
 msgstr ""
 
+#: includes/alg-wc-cs-condition-sections.php:118
+msgid "Cart Weight"
+msgstr ""
+
+#: includes/alg-wc-cs-condition-sections.php:120
+msgid "Minimum Cart Weight"
+msgstr ""
+
+#: includes/alg-wc-cs-condition-sections.php:121
+msgid "Maximum Cart Weight"
+msgstr ""
+
+#: includes/alg-wc-cs-condition-sections.php:127
+msgid "Cart Quantity"
+msgstr ""
+
+#: includes/alg-wc-cs-condition-sections.php:129
+msgid "Minimum Cart Quantity"
+msgstr ""
+
+#: includes/alg-wc-cs-condition-sections.php:130
+msgid "Maximum Cart Quantity"
+msgstr ""
+
+#: includes/alg-wc-cs-condition-sections.php:136
+msgid "Countries"
+msgstr ""
+
+#: includes/alg-wc-cs-condition-sections.php:138
+msgid "Require Countries"
+msgstr ""
+
+#: includes/alg-wc-cs-condition-sections.php:139
+msgid "Exclude Countries"
+msgstr ""
+
+#: includes/alg-wc-cs-condition-sections.php:145
+msgid "States"
+msgstr ""
+
+#: includes/alg-wc-cs-condition-sections.php:147
+msgid "Require States"
+msgstr ""
+
+#: includes/alg-wc-cs-condition-sections.php:148
+msgid "Exclude States"
+msgstr ""
+
+#: includes/alg-wc-cs-condition-sections.php:154
+msgid "Postcodes"
+msgstr ""
+
+#: includes/alg-wc-cs-condition-sections.php:156
+msgid "Require Postcodes"
+msgstr ""
+
+#: includes/alg-wc-cs-condition-sections.php:157
+msgid "Exclude Postcodes"
+msgstr ""
+
+#: includes/alg-wc-cs-condition-sections.php:163
+msgid "Coupons"
+msgstr ""
+
+#: includes/alg-wc-cs-condition-sections.php:165
+msgid "Require Coupons"
+msgstr ""
+
+#: includes/alg-wc-cs-condition-sections.php:166
+msgid "Exclude Coupons"
+msgstr ""
+
 #. Translators: %1$s: Date and time, %2$s: Date and time, %3$s: Date and time, %4$s: Result (yes or no).
-#: includes/class-alg-wc-cs-core.php:452
+#: includes/class-alg-wc-cs-core.php:804
 #, php-format
 msgid "Date/time range: from %1$s to %2$s; current time: %3$s; result: %4$s"
 msgstr ""
 
 #. Translators: %s: City name.
-#: includes/class-alg-wc-cs-core.php:796
+#: includes/class-alg-wc-cs-core.php:1205
 #, php-format
 msgid "Customer city: %s"
 msgstr ""
 
-#: includes/class-alg-wc-cs-hooks.php:83
-#: includes/class-alg-wc-cs-hooks.php:146
-#: includes/settings/class-alg-wc-cs-settings-condition.php:165
-#: includes/settings/class-alg-wc-cs-settings-general.php:225
+#: includes/class-alg-wc-cs-hooks.php:225
+msgid "Notices about the shipping methods that are not available."
+msgstr ""
+
+#: includes/class-alg-wc-cs-hooks.php:288
+#: includes/class-alg-wc-cs-hooks.php:411
+#: includes/settings/class-alg-wc-cs-settings-condition.php:185
+#: includes/settings/class-alg-wc-cs-settings-general.php:296
 #, php-format
 msgid "%shipping_method% is not available."
 msgstr ""
 
-#: includes/class-alg-wc-cs.php:191
+#: includes/class-alg-wc-cs.php:196
 msgid "Settings"
 msgstr ""
 
-#: includes/class-alg-wc-cs.php:196
+#: includes/class-alg-wc-cs.php:201
 msgid "Go Pro"
 msgstr ""
 
-#: includes/class-alg-wc-cs.php:239
-#: includes/settings/class-alg-wc-cs-settings-general.php:123
+#: includes/class-alg-wc-cs.php:244
+#: includes/settings/class-alg-wc-cs-settings-general.php:148
 #: includes/settings/class-alg-wc-cs-settings.php:35
 msgid "Conditional Shipping"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-condition.php:108
-msgid "Enable condition"
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:93
+msgid "Package Size"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-condition.php:150
-msgid "Additional notice"
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:95
+msgid "Minimum Package Volume"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-condition.php:151
-#: includes/settings/class-alg-wc-cs-settings-general.php:187
-#: includes/settings/class-alg-wc-cs-settings-general.php:209
-#: includes/settings/class-alg-wc-cs-settings-general.php:230
-#: includes/settings/class-alg-wc-cs-settings-general.php:250
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:96
+msgid "Maximum Package Volume"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:97
+msgid "Minimum Longest Side"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:98
+msgid "Maximum Longest Side"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:102
+#: includes/settings/class-alg-wc-cs-settings-general.php:433
+msgid "Stock"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:104
+msgid "Require Stock Status"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:105
+msgid "Exclude Stock Status"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:109
+msgid "Customer Orders"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:111
+msgid "Require Customer Type"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:112
+msgid "Minimum Customer Orders"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:113
+msgid "Maximum Customer Orders"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:117
+msgid "Customer Emails"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:119
+msgid "Require Customer Emails"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:120
+msgid "Exclude Customer Emails"
+msgstr ""
+
+#. Translators: %s: Dimension unit.
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:378
+#, php-format
+msgid "Sizes are in %s. The volume is the length, width and height of each product multiplied, for all products in the cart together. Products without dimensions count as zero."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:383
+msgid "One matching product in the cart is enough, unless \"Require all\" is enabled in the \"General\" section."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:386
+msgid "Only paid orders of customers who are logged in are counted. Guests count as new customers."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:389
+msgid "The billing email is checked. Until the customer enters it, the \"Require\" condition hides the shipping method."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:419
+msgid "In stock"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:420
+msgid "On backorder"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:432
+msgid "New customer"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:433
+msgid "Returning customer"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:437
+msgid "Enter emails, one per line. \"*\" stands for any text, for example, \"*@example.com\" for all emails of a company."
+msgstr ""
+
+#. Translators: %s: Shipping method title.
+#: includes/pro/class-alg-wc-cs-pro-price-rules.php:296
+#, php-format
+msgid "The price of %s has changed. Please check the new total and place the order again."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-rule-tester.php:70
+#: includes/settings/class-alg-wc-cs-settings-general.php:419
+msgid "More Options"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-rule-tester.php:75
+#: includes/settings/class-alg-wc-cs-settings-general.php:435
+msgid "Rule tester"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-rule-tester.php:76
+#: includes/settings/class-alg-wc-cs-settings-condition.php:171
+#: includes/settings/class-alg-wc-cs-settings-free-shipping.php:69
+#: includes/settings/class-alg-wc-cs-settings-free-shipping.php:77
+#: includes/settings/class-alg-wc-cs-settings-free-shipping.php:94
+#: includes/settings/class-alg-wc-cs-settings-general.php:212
+#: includes/settings/class-alg-wc-cs-settings-general.php:226
+#: includes/settings/class-alg-wc-cs-settings-general.php:240
+#: includes/settings/class-alg-wc-cs-settings-general.php:254
+#: includes/settings/class-alg-wc-cs-settings-general.php:280
+#: includes/settings/class-alg-wc-cs-settings-general.php:309
+#: includes/settings/class-alg-wc-cs-settings-general.php:329
+#: includes/settings/class-alg-wc-cs-settings-general.php:440
 msgid "Enable"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-condition.php:152
+#: includes/pro/class-alg-wc-cs-pro-rule-tester.php:77
+msgid "Shows why each shipping method is shown or hidden, in a box on your own cart and checkout pages. Only administrators and shop managers see it."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-rule-tester.php:124
+msgid "Shipping rule tester"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-rule-tester.php:125
+msgid "Only administrators and shop managers see this box."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-rule-tester.php:126
+msgid "There are no shipping methods for this address."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-rule-tester.php:127
+msgid "The rules could not be checked. Please reload the page."
+msgstr ""
+
+#. Translators: %s: Condition title.
+#: includes/pro/class-alg-wc-cs-pro-rule-tester.php:244
+#, php-format
+msgid "%s: does not match"
+msgstr ""
+
+#. Translators: %s: Condition title.
+#: includes/pro/class-alg-wc-cs-pro-rule-tester.php:246
+#, php-format
+msgid "%s: matches"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-rule-tester.php:251
+msgid "One matching condition is enough (OR)."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-rule-tester.php:256
+msgid "Hidden because free shipping is available."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-rule-tester.php:258
+msgid "Hidden by another plugin."
+msgstr ""
+
+#. Translators: %1$s: Old price, %2$s: New price.
+#: includes/pro/class-alg-wc-cs-pro-rule-tester.php:265
+#, php-format
+msgid "Price rule: %1$s changed to %2$s"
+msgstr ""
+
+#. Translators: %s: Shipping method title.
+#: includes/pro/class-alg-wc-cs-pro-rule-tester.php:272
+#, php-format
+msgid "Title rule: shown as \"%s\""
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-rule-tester.php:276
+msgid "No rules for this method."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-rule-tester.php:283
+msgid "Shown"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-rule-tester.php:283
+msgid "Hidden"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:72
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:102
+msgid "Prices and Titles"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:106
+msgid "Change the price or the title of a shipping method when the conditions of a rule match. Rules are applied one after another, from the first to the last."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:109
+msgid "Total rules"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:110
+msgid "Save changes after you change this number, and the new rules will appear below."
+msgstr ""
+
+#. Translators: %d: Rule number.
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:155
+#, php-format
+msgid "Rule #%d"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:158
+msgid "All conditions that you fill in must match. Conditions that are empty or zero are not used."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:161
+msgid "Rule"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:162
+msgid "Enable rule"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:168
+msgid "Shipping methods"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:169
+msgid "Leave empty to use the rule for all shipping methods."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:177
+msgid "Price"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:183
+msgid "Do not change"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:184
+msgid "Increase by amount"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:185
+msgid "Decrease by amount"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:186
+msgid "Increase by percent"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:187
+msgid "Decrease by percent"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:188
+msgid "Set price"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:192
+msgid "Amount or percent"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:193
+msgid "Without tax. The price never goes below zero."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:203
+msgid "New title"
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro-settings-price-rules.php:204
+msgid "Leave empty to keep the title."
+msgstr ""
+
+#: includes/pro/class-alg-wc-cs-pro.php:219
+msgid "All zones"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-condition.php:128
+msgid "Enable condition"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-condition.php:170
+msgid "Additional notice"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-condition.php:172
 msgid "In addition to hiding the shipping method, you can also add extra notice on the cart and checkout pages."
 msgstr ""
 
 #. Translators: %s: Placeholder list.
-#: includes/settings/class-alg-wc-cs-settings-condition.php:160
-#: includes/settings/class-alg-wc-cs-settings-general.php:218
+#: includes/settings/class-alg-wc-cs-settings-condition.php:180
+#: includes/settings/class-alg-wc-cs-settings-general.php:289
 #, php-format
 msgid "Available placeholder(s): %s"
 msgstr ""
 
+#. Translators: %s: Shipping method title.
+#: includes/settings/class-alg-wc-cs-settings-condition.php:216
+#, php-format
+msgid "%s (block checkout pickup locations)"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-condition.php:252
+msgid "This condition is not enabled, so the values below are not used. Check \"Enable condition\" to use them."
+msgstr ""
+
+#. Translators: %1$s: Date range, %2$s: Date range example.
+#: includes/settings/class-alg-wc-cs-settings-condition.php:290
+#, php-format
+msgid "%1$s is ignored: it must be two dates with one hyphen between them. Write the dates without hyphens, for example: %2$s"
+msgstr ""
+
+#. Translators: %s: Date range.
+#: includes/settings/class-alg-wc-cs-settings-condition.php:303
+#, php-format
+msgid "%s has a date that cannot be read."
+msgstr ""
+
+#. Translators: %1$s: Date range, %2$s: Date range example.
+#: includes/settings/class-alg-wc-cs-settings-condition.php:315
+#, php-format
+msgid "%1$s works only on the first day, because a weekday always means the next one. Write each day as its own range, for example: %2$s"
+msgstr ""
+
+#. Translators: %s: Date range.
+#: includes/settings/class-alg-wc-cs-settings-condition.php:324
+#, php-format
+msgid "%s never matches: the first date is later than the second one. Split it into two ranges."
+msgstr ""
+
 #. Translators: %s: Date example.
-#: includes/settings/class-alg-wc-cs-settings-condition.php:196
+#: includes/settings/class-alg-wc-cs-settings-condition.php:350
 #, php-format
 msgid "Enable shipping method only before 3:00 PM each day: %s"
 msgstr ""
 
 #. Translators: %s: Date example.
-#: includes/settings/class-alg-wc-cs-settings-condition.php:201
+#: includes/settings/class-alg-wc-cs-settings-condition.php:355
 #, php-format
 msgid "Enable shipping method only before 3:00 PM each day, or before 5:00 PM on Mondays: %s"
 msgstr ""
 
 #. Translators: %s: Date example.
-#: includes/settings/class-alg-wc-cs-settings-condition.php:206
+#: includes/settings/class-alg-wc-cs-settings-condition.php:360
 #, php-format
 msgid "Enable shipping method for the summer months only: %s"
 msgstr ""
 
 #. Translators: %s: Date example.
-#: includes/settings/class-alg-wc-cs-settings-condition.php:211
+#: includes/settings/class-alg-wc-cs-settings-condition.php:365
 #, php-format
 msgid "Enable shipping method for the February only: %s"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-condition.php:217
-#: includes/settings/class-alg-wc-cs-settings-condition.php:244
+#: includes/settings/class-alg-wc-cs-settings-condition.php:371
+#: includes/settings/class-alg-wc-cs-settings-condition.php:398
 msgid "Examples"
 msgstr ""
 
 #. Translators: %s: Date example.
-#: includes/settings/class-alg-wc-cs-settings-condition.php:223
+#: includes/settings/class-alg-wc-cs-settings-condition.php:377
 #, php-format
 msgid "Disable shipping method each day after 4:00 PM: %s"
 msgstr ""
 
 #. Translators: %s: Date example.
-#: includes/settings/class-alg-wc-cs-settings-condition.php:228
+#: includes/settings/class-alg-wc-cs-settings-condition.php:382
 #, php-format
 msgid "Disable shipping method each day after 4:00 PM, and for the whole day on weekends: %s"
 msgstr ""
 
 #. Translators: %s: Date example.
-#: includes/settings/class-alg-wc-cs-settings-condition.php:233
+#: includes/settings/class-alg-wc-cs-settings-condition.php:387
 #, php-format
 msgid "Disable shipping method for the summer months: %s"
 msgstr ""
 
 #. Translators: %s: Date example.
-#: includes/settings/class-alg-wc-cs-settings-condition.php:238
+#: includes/settings/class-alg-wc-cs-settings-condition.php:392
 #, php-format
 msgid "Disable shipping method for the February: %s"
 msgstr ""
 
+#: includes/settings/class-alg-wc-cs-settings-condition.php:419
+msgid "The order amount is counted after coupons and without taxes and shipping costs."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-condition.php:423
+msgid "Until the customer enters a city, the city of your store address is used."
+msgstr ""
+
+#. Translators: %s: Weight unit.
+#: includes/settings/class-alg-wc-cs-settings-condition.php:429
+#, php-format
+msgid "Weight of all products in the cart, in %s. Products without a weight count as zero."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-condition.php:435
+msgid "Number of all items in the cart: two pieces of one product count as two."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-condition.php:441
+msgid "The shipping address is checked. Until the customer enters it, the \"Require\" conditions hide the shipping method."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-condition.php:445
+msgid "Coupons applied to the cart are checked."
+msgstr ""
+
 #. Translators: %s: URL.
-#: includes/settings/class-alg-wc-cs-settings-condition.php:266
+#: includes/settings/class-alg-wc-cs-settings-condition.php:451
 #, php-format
 msgid "This section requires <a target=\"_blank\" href=\"%s\">WooCommerce Memberships</a> plugin."
 msgstr ""
 
 #. Translators: %1$s: Format, %2$s: Hyphen symbol.
-#: includes/settings/class-alg-wc-cs-settings-condition.php:274
+#: includes/settings/class-alg-wc-cs-settings-condition.php:459
 #, php-format
 msgid "Options must be set as date range(s) in %1$s format, i.e., dates must be separated with the hyphen %2$s symbol."
 msgstr ""
 
 #. Translators: %1$s: Semicolon symbol, %2$s: Format.
-#: includes/settings/class-alg-wc-cs-settings-condition.php:280
+#: includes/settings/class-alg-wc-cs-settings-condition.php:465
 #, php-format
 msgid "You can add multiple date ranges separated by the semicolon %1$s symbol, i.e., %2$s. Algorithm stops on first matching date range."
 msgstr ""
 
 #. Translators: %s: Function page link.
-#: includes/settings/class-alg-wc-cs-settings-condition.php:286
+#: includes/settings/class-alg-wc-cs-settings-condition.php:471
 #, php-format
-msgid "Dates can be set in any format parsed by the PHP %s function."
+msgid "Dates can be set in any format parsed by the PHP %s function, except the formats with hyphens."
 msgstr ""
 
 #. Translators: %1$s: From, %2$s: To, %3$s: Date example, %4$s: Date example.
-#: includes/settings/class-alg-wc-cs-settings-condition.php:293
+#: includes/settings/class-alg-wc-cs-settings-condition.php:478
 #, php-format
 msgid "%1$s date must always be smaller than %2$s date. E.g., %3$s is <strong>not correct</strong>; you need to use %4$s instead."
 msgstr ""
 
 #. Translators: %s: Date and time.
-#: includes/settings/class-alg-wc-cs-settings-condition.php:301
+#: includes/settings/class-alg-wc-cs-settings-condition.php:486
 #, php-format
 msgid "Current date: %s"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-condition.php:329
+#: includes/settings/class-alg-wc-cs-settings-condition.php:510
+#: includes/settings/class-alg-wc-cs-settings-condition.php:653
 msgid "Ignored if set to zero."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-condition.php:343
+#. Translators: %s: List of states.
+#: includes/settings/class-alg-wc-cs-settings-condition.php:582
+#, php-format
+msgid "Not in the WooCommerce list of states: %s. Check the spelling, or use the country code and the state code."
+msgstr ""
+
+#. Translators: %1$s: Postcode range, %2$s: Postcode range example.
+#: includes/settings/class-alg-wc-cs-settings-condition.php:628
+#, php-format
+msgid "%1$s is not read as a range. Write ranges with three dots, for example: %2$s"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-condition.php:667
 msgid "Enter cities, one per line."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-condition.php:365
+#: includes/settings/class-alg-wc-cs-settings-condition.php:694
+msgid "Search for a customer&hellip;"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-condition.php:708
 msgid "Search for a product&hellip;"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-condition.php:412
+#: includes/settings/class-alg-wc-cs-settings-condition.php:729
+msgid "Enter states, one per line: the name, for example \"California\", or the country code and the state code, for example \"US:CA\"."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-condition.php:736
+msgid "Enter postcodes, one per line. Wildcards, for example \"902*\", and ranges, for example \"90210...90250\", are supported."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-condition.php:743
+msgid "Enter coupon codes, one per line. \"*\" stands for any text: \"SHIP*\" for all codes that start with \"SHIP\", or only \"*\" for any coupon."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-condition.php:780
+msgid "All products in this list were deleted, so nobody can use this shipping method."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-condition.php:781
+msgid "All products in this list were deleted, so this value does nothing."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-condition.php:845
 msgid "Guest"
 msgstr ""
 
 #. Translators: %d: Product ID.
-#: includes/settings/class-alg-wc-cs-settings-condition.php:489
+#: includes/settings/class-alg-wc-cs-settings-condition.php:925
 #, php-format
 msgid "Product #%d"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-condition.php:525
+#: includes/settings/class-alg-wc-cs-settings-condition.php:961
 msgid "No shipping class"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-free-shipping.php:33
+#: includes/settings/class-alg-wc-cs-settings-free-shipping.php:63
+msgid "Free Shipping"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-free-shipping.php:68
+msgid "Hide other methods"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-free-shipping.php:70
+msgid "Hides the other shipping methods when free shipping is available for the customer."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-free-shipping.php:76
+msgid "Keep local pickup"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-free-shipping.php:78
+msgid "Local pickup stays available next to free shipping."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-free-shipping.php:84
+msgid "Keep these methods"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-free-shipping.php:85
+msgid "These shipping methods stay available next to free shipping, for example, express delivery."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-free-shipping.php:93
+msgid "Methods with zero price"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-free-shipping.php:95
+msgid "Methods with a price of zero, for example, a flat rate of 0, count as free shipping too. Local pickup never does."
 msgstr ""
 
 #: includes/settings/class-alg-wc-cs-settings-general.php:33
@@ -354,145 +846,229 @@ msgid "General"
 msgstr ""
 
 #. Translators: %s: Condition list.
-#: includes/settings/class-alg-wc-cs-settings-general.php:53
+#: includes/settings/class-alg-wc-cs-settings-general.php:78
 #, php-format
 msgid "This option affects only these conditions: %s."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:118
+#: includes/settings/class-alg-wc-cs-settings-general.php:143
 msgid "Conditional Shipping Options"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:124
+#: includes/settings/class-alg-wc-cs-settings-general.php:149
 msgid "Enable plugin"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:138
+#: includes/settings/class-alg-wc-cs-settings-general.php:163
 msgid "General Options"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:143
+#: includes/settings/class-alg-wc-cs-settings-general.php:168
 msgid "Logical operator"
 msgstr ""
 
 #. Translators: %s: Examples.
-#: includes/settings/class-alg-wc-cs-settings-general.php:146
+#: includes/settings/class-alg-wc-cs-settings-general.php:171
 #, php-format
 msgid "Logical operator used when multiple conditions are enabled, for example: %s"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:149
+#: includes/settings/class-alg-wc-cs-settings-general.php:174
 msgid "Enable free shipping if an order is over a certain amount AND if a product is in a \"Free\" shipping class."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:150
+#: includes/settings/class-alg-wc-cs-settings-general.php:175
 msgid "Enable free shipping if an order is over a certain amount OR if a product is in a \"Free\" shipping class."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:158
+#: includes/settings/class-alg-wc-cs-settings-general.php:183
 msgid "AND"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:159
+#: includes/settings/class-alg-wc-cs-settings-general.php:184
 msgid "OR"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:163
+#: includes/settings/class-alg-wc-cs-settings-general.php:188
 msgid "Add products variations"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:164
+#: includes/settings/class-alg-wc-cs-settings-general.php:189
 msgid "Enable this if you want to add products variations to the products list."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:171
+#: includes/settings/class-alg-wc-cs-settings-general.php:196
 msgid "Add"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:177
+#: includes/settings/class-alg-wc-cs-settings-general.php:202
 msgid "Require all"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:178
+#: includes/settings/class-alg-wc-cs-settings-general.php:203
 msgid "Enable this if you want all products in cart to be valid (instead of at least one)."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:193
-msgid "Cart instead of package"
+#: includes/settings/class-alg-wc-cs-settings-general.php:218
+msgid "Require all: one match per product"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:194
-msgid "Enable this if you want to check all cart products instead of package."
-msgstr ""
-
-#: includes/settings/class-alg-wc-cs-settings-general.php:215
-msgid "Checkout notice"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cs-settings-general.php:221
-msgid "This will be displayed if customer will select the shipping method which became unavailable during the checkout process."
-msgstr ""
-
-#: includes/settings/class-alg-wc-cs-settings-general.php:222
-msgid "For example, when using \"Require/Exclude Date/Time\" sections, shipping method availability may change because of the time passed since the checkout page was (re)loaded."
-msgstr ""
-
-#: includes/settings/class-alg-wc-cs-settings-general.php:229
-msgid "Use shipping instances"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cs-settings-general.php:231
-msgid "Enable this if you want to use shipping methods instances instead of shipping methods."
+#: includes/settings/class-alg-wc-cs-settings-general.php:219
+msgid "Enable this if one listed category or tag is enough for each product in the cart. When disabled, all categories or tags of each product must be in the list. Used only when \"Require all\" is enabled."
 msgstr ""
 
 #: includes/settings/class-alg-wc-cs-settings-general.php:232
+msgid "Check all user roles"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:233
+msgid "Enable this if your customers can have more than one user role. When disabled, only the first role of each customer is checked."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:246
+msgid "City names with accents"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:247
+msgid "Enable this to ignore upper and lower case in all letters, for example, in \"&Uuml;\" and \"&uuml;\". When disabled, only letters without accents are compared this way."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:260
+msgid "Cart instead of package"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:261
+msgid "Enable this if you want to check all cart products instead of package."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:286
+msgid "Checkout notice"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:292
+msgid "This will be displayed if customer will select the shipping method which became unavailable during the checkout process."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:293
+msgid "For example, when using \"Require/Exclude Date/Time\" sections, shipping method availability may change because of the time passed since the checkout page was (re)loaded."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:300
+msgid "No shipping methods message"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:301
+msgid "Shown on the cart and checkout pages when no shipping method is available for the customer. Leave empty to use the WooCommerce message."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:308
+msgid "Use shipping instances"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:310
+msgid "Enable this if you want to use shipping methods instances instead of shipping methods."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:311
 msgid "For example if you want to set different conditions for different \"Flat rate\" method instances in different or same shipping zones."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:249
+#. Translators: %s: Plugin link.
+#: includes/settings/class-alg-wc-cs-settings-general.php:316
+#, php-format
+msgid "You will need %s plugin to enable this option."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:328
 msgid "Debug"
 msgstr ""
 
 #. Translators: %s: Link.
-#: includes/settings/class-alg-wc-cs-settings-general.php:254
+#: includes/settings/class-alg-wc-cs-settings-general.php:333
 #, php-format
 msgid "Will add a log to %s."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:256
+#: includes/settings/class-alg-wc-cs-settings-general.php:335
 msgid "WooCommerce > Status > Logs"
 msgstr ""
 
 #. Translators: %s: Condition list.
-#: includes/settings/class-alg-wc-cs-settings-general.php:262
+#: includes/settings/class-alg-wc-cs-settings-general.php:341
 #, php-format
 msgid "Currently this option affects only these conditions: %s."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:286
+#: includes/settings/class-alg-wc-cs-settings-general.php:365
 msgid "Available Conditions"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings-general.php:299
+#: includes/settings/class-alg-wc-cs-settings-general.php:378
 msgid "Conditions"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:60
+#. Translators: %s: Plugin link.
+#: includes/settings/class-alg-wc-cs-settings-general.php:424
+#, php-format
+msgid "You will need %s plugin to enable these options."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:430
+msgid "Price rules"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:430
+msgid "Raise, lower or set the shipping price when your conditions match, for example, add 10% for orders over 30 kg."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:431
+msgid "Title rules"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:431
+msgid "Show another shipping method title when your conditions match."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:432
+msgid "Package size"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:432
+msgid "Conditions for the volume of the cart and for the longest side of a product."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:433
+msgid "Conditions for products in stock and on backorder."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:434
+msgid "Customer history"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:434
+msgid "Conditions for new and returning customers, number of paid orders and email address."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings-general.php:435
+msgid "Shows you, on your own cart and checkout pages, why each shipping method is shown or hidden."
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:62
 msgid "Reset Settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:65
+#: includes/settings/class-alg-wc-cs-settings.php:67
 msgid "Reset section settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:66
+#: includes/settings/class-alg-wc-cs-settings.php:68
 msgid "Reset"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:67
+#: includes/settings/class-alg-wc-cs-settings.php:69
 msgid "Check the box and save changes to reset."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:107
+#: includes/settings/class-alg-wc-cs-settings.php:109
 msgid "Your settings have been reset."
 msgstr ""

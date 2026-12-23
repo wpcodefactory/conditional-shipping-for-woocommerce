@@ -113,4 +113,58 @@ return array(
 		),
 	),
 
+	// Cart Weight.
+	'cart_weight'            => array(
+		'title'      => __( 'Cart Weight', 'conditional-shipping-for-woocommerce' ),
+		'conditions' => array(
+			'min_cart_weight' => __( 'Minimum Cart Weight', 'conditional-shipping-for-woocommerce' ),
+			'max_cart_weight' => __( 'Maximum Cart Weight', 'conditional-shipping-for-woocommerce' ),
+		),
+	),
+
+	// Cart Quantity.
+	'cart_quantity'          => array(
+		'title'      => __( 'Cart Quantity', 'conditional-shipping-for-woocommerce' ),
+		'conditions' => array(
+			'min_cart_quantity' => __( 'Minimum Cart Quantity', 'conditional-shipping-for-woocommerce' ),
+			'max_cart_quantity' => __( 'Maximum Cart Quantity', 'conditional-shipping-for-woocommerce' ),
+		),
+	),
+
+	// Countries.
+	'country'                => array(
+		'title'      => __( 'Countries', 'conditional-shipping-for-woocommerce' ),
+		'conditions' => array(
+			'country_incl' => __( 'Require Countries', 'conditional-shipping-for-woocommerce' ),
+			'country_excl' => __( 'Exclude Countries', 'conditional-shipping-for-woocommerce' ),
+		),
+	),
+
+	// States.
+	'state'                  => array(
+		'title'      => __( 'States', 'conditional-shipping-for-woocommerce' ),
+		'conditions' => array(
+			'state_incl' => __( 'Require States', 'conditional-shipping-for-woocommerce' ),
+			'state_excl' => __( 'Exclude States', 'conditional-shipping-for-woocommerce' ),
+		),
+	),
+
+	// Postcodes.
+	'postcode'               => array(
+		'title'      => __( 'Postcodes', 'conditional-shipping-for-woocommerce' ),
+		'conditions' => array(
+			'postcode_incl' => __( 'Require Postcodes', 'conditional-shipping-for-woocommerce' ),
+			'postcode_excl' => __( 'Exclude Postcodes', 'conditional-shipping-for-woocommerce' ),
+		),
+	),
+
+	// Coupons.
+	'coupon'                 => array(
+		'title'      => __( 'Coupons', 'conditional-shipping-for-woocommerce' ),
+		'conditions' => array(
+			'coupon_incl' => __( 'Require Coupons', 'conditional-shipping-for-woocommerce' ),
+			'coupon_excl' => __( 'Exclude Coupons', 'conditional-shipping-for-woocommerce' ),
+		),
+	),
+
 );

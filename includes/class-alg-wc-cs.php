@@ -110,7 +110,7 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping' ) ) :
 		/**
 		 * WooCommerce declare compatibility.
 		 *
-		 * @version 1.7.4
+		 * @version 2.3.0
 		 * @since   1.7.4
 		 *
 		 * @see https://developer.woocommerce.com/docs/features/high-performance-order-storage/recipe-book/
@@ -125,6 +125,11 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping' ) ) :
 				foreach ( $files as $file ) {
 					\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
 						'custom_order_tables',
+						$file,
+						true
+					);
+					\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
+						'cart_checkout_blocks',
 						$file,
 						true
 					);

@@ -43,6 +43,8 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Settings' ) ) :
 			foreach ( alg_wc_cond_shipping()->core->get_condition_sections() as $section_id => $section ) {
 				$section = new Alg_WC_Conditional_Shipping_Settings_Condition( $section_id, $section['title'], array_keys( $section['conditions'] ) );
 			}
+			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-cs-settings-free-shipping.php';
+			do_action( 'alg_wc_cond_shipping_settings_sections_loaded' );
 		}
 
 		/**
@@ -111,12 +113,15 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Settings' ) ) :
 		/**
 		 * Save settings.
 		 *
-		 * @version 1.0.0
+		 * @version 2.3.0
 		 * @since   1.0.0
 		 */
 		public function save() {
 			parent::save();
 			$this->maybe_reset_settings();
+
+			// Apply the new settings to the carts that are already open.
+			WC_Cache_Helper::get_transient_version( 'shipping', true );
 		}
 	}
 

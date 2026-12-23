@@ -63,6 +63,36 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Core' ) ) :
 		public $validate_all_for_include;
 
 		/**
+		 * Options: one matching term per product is enough (for "validate all for include").
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @var bool
+		 */
+		public $validate_all_one_term = false;
+
+		/**
+		 * Options: check all user roles.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @var bool
+		 */
+		public $check_all_user_roles = false;
+
+		/**
+		 * Options: ignore letter case in accented city names.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @var bool
+		 */
+		public $city_any_case = false;
+
+		/**
 		 * Options: cart instead of package.
 		 *
 		 * @version 1.0.0
@@ -138,7 +168,6 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Core' ) ) :
 		 * @version 2.1.0
 		 * @since   1.0.0
 		 *
-		 * @todo (feature) "Shipping by shipping", e.g., show flat rate only if free shipping is not available?
 		 * @todo (dev) Debug: More logging, i.e., other conditions, not only "date/time".
 		 */
 		public function __construct() {
@@ -161,7 +190,10 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Core' ) ) :
 		 */
 		public function get_condition_sections() {
 			if ( ! isset( $this->condition_sections ) ) {
-				$this->condition_sections = require_once plugin_dir_path( __FILE__ ) . 'alg-wc-cs-condition-sections.php';
+				$this->condition_sections = apply_filters(
+					'alg_wc_cond_shipping_condition_sections',
+					require_once plugin_dir_path( __FILE__ ) . 'alg-wc-cs-condition-sections.php'
+				);
 			}
 			return $this->condition_sections;
 		}
@@ -178,11 +210,39 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Core' ) ) :
 				$this->conditions = array_merge( $this->conditions, $section['conditions'] );
 			}
 
+			$this->prime_options();
+
 			$this->do_add_variations        = ( 'yes' === get_option( 'wpjup_wc_cond_shipping_add_variations', 'yes' ) );
 			$this->validate_all_for_include = ( 'yes' === get_option( 'wpjup_wc_cond_shipping_validate_all', 'no' ) );
+			$this->validate_all_one_term    = ( 'yes' === get_option( 'wpjup_wc_cond_shipping_validate_all_one_term', 'no' ) );
+			$this->check_all_user_roles     = ( 'yes' === get_option( 'wpjup_wc_cond_shipping_all_user_roles', 'no' ) );
+			$this->city_any_case            = ( 'yes' === get_option( 'wpjup_wc_cond_shipping_city_any_case', 'no' ) );
 			$this->cart_instead_of_package  = ( 'yes' === get_option( 'wpjup_wc_cond_shipping_cart_not_package', 'no' ) );
 			$this->do_debug                 = ( 'yes' === get_option( 'wpjup_wc_cond_shipping_debug', 'no' ) );
 			$this->logical_operator         = strtoupper( get_option( 'alg_wc_cond_shipping_logical_operator', 'AND' ) );
+		}
+
+		/**
+		 * Load the options that were never saved in one query, instead of one query for each.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 */
+		public function prime_options() {
+			if ( ! function_exists( 'wp_prime_option_caches' ) ) {
+				return;
+			}
+			$options = array(
+				'wpjup_wc_cond_shipping_validate_all_one_term',
+				'wpjup_wc_cond_shipping_all_user_roles',
+				'wpjup_wc_cond_shipping_city_any_case',
+				'wpjup_wc_cond_shipping_no_methods_message',
+				'wpjup_wc_cond_shipping_free_only',
+			);
+			foreach ( array_keys( $this->conditions ) as $condition ) {
+				$options[] = 'wpjup_wc_cond_shipping_' . $condition . '_enabled';
+			}
+			wp_prime_option_caches( $options );
 		}
 
 		/**
@@ -363,15 +423,15 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Core' ) ) :
 
 				// Cities.
 				case 'city_incl':
-					return ( ! in_array( $this->get_customer_city(), array_map( 'strtoupper', array_map( 'trim', explode( PHP_EOL, $value ) ) ), true ) );
+					return ( ! $this->check_city( $value ) );
 				case 'city_excl':
-					return ( in_array( $this->get_customer_city(), array_map( 'strtoupper', array_map( 'trim', explode( PHP_EOL, $value ) ) ), true ) );
+					return ( $this->check_city( $value ) );
 
 				// User Roles.
 				case 'user_role_incl':
-					return ( ! in_array( $this->get_customer_role(), $value, true ) );
+					return ( ! $this->check_user_role( $value ) );
 				case 'user_role_excl':
-					return ( in_array( $this->get_customer_role(), $value, true ) );
+					return ( $this->check_user_role( $value ) );
 
 				// Users.
 				case 'user_id_incl':
@@ -421,7 +481,299 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Core' ) ) :
 				case 'date_time_excl':
 					return $this->check_date_time( $value );
 
+				// Cart Weight.
+				case 'min_cart_weight':
+					return ( $this->check_for_cart_data( $package ) && $this->is_less( $this->get_total_weight( $package ), $value ) );
+				case 'max_cart_weight':
+					return ( $this->check_for_cart_data( $package ) && $this->is_less( $value, $this->get_total_weight( $package ) ) );
+
+				// Cart Quantity.
+				case 'min_cart_quantity':
+					return ( $this->check_for_cart_data( $package ) && $this->is_less( $this->get_total_quantity( $package ), $value ) );
+				case 'max_cart_quantity':
+					return ( $this->check_for_cart_data( $package ) && $this->is_less( $value, $this->get_total_quantity( $package ) ) );
+
+				// Countries.
+				case 'country_incl':
+					return ( ! in_array( $this->get_destination( $package, 'country' ), $value, true ) );
+				case 'country_excl':
+					return ( in_array( $this->get_destination( $package, 'country' ), $value, true ) );
+
+				// States.
+				case 'state_incl':
+					return ( ! $this->check_state( $value, $package ) );
+				case 'state_excl':
+					return ( $this->check_state( $value, $package ) );
+
+				// Postcodes.
+				case 'postcode_incl':
+					return ( ! $this->check_postcode( $value, $package ) );
+				case 'postcode_excl':
+					return ( $this->check_postcode( $value, $package ) );
+
+				// Coupons.
+				case 'coupon_incl':
+					return ( ! $this->check_coupon( $value, $package ) );
+				case 'coupon_excl':
+					return ( $this->check_coupon( $value, $package ) );
+
 			}
+
+			return (bool) apply_filters( 'alg_wc_cond_shipping_do_hide', false, $condition, $value, $package );
+		}
+
+		/**
+		 * Is less.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @param float $float1 First float.
+		 * @param float $float2 Second float.
+		 *
+		 * @return bool
+		 */
+		public function is_less( $float1, $float2 ) {
+			return ( (float) $float1 < (float) $float2 && ! $this->is_equal( (float) $float1, (float) $float2 ) );
+		}
+
+		/**
+		 * Get lines.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @param string $value Values, one per line.
+		 *
+		 * @return array
+		 */
+		public function get_lines( $value ) {
+			return array_filter( array_map( 'trim', (array) preg_split( '/\R/u', (string) $value ) ), 'strlen' );
+		}
+
+		/**
+		 * Is the text in the list. The asterisk symbol in the list stands for any text.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @param string $text  Text.
+		 * @param array  $lines List.
+		 *
+		 * @return bool
+		 */
+		public function is_in_list( $text, $lines ) {
+			foreach ( $lines as $line ) {
+				if ( preg_match( '/^' . str_replace( '\*', '.*', preg_quote( wc_strtolower( $line ), '/' ) ) . '$/su', wc_strtolower( $text ) ) ) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		/**
+		 * Get destination.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @param array  $package Package.
+		 * @param string $key     Key: `country`, `state` or `postcode`.
+		 *
+		 * @return string
+		 */
+		public function get_destination( $package, $key ) {
+			return (string) ( $package['destination'][ $key ] ?? '' );
+		}
+
+		/**
+		 * Get total weight.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @param array $package Package.
+		 *
+		 * @return float
+		 */
+		public function get_total_weight( $package ) {
+			$weight = 0;
+			foreach ( $this->get_items( $package ) as $item ) {
+				$weight += (float) $item['data']->get_weight() * $item['quantity'];
+			}
+			return $weight;
+		}
+
+		/**
+		 * Get total quantity.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @param array $package Package.
+		 *
+		 * @return float
+		 */
+		public function get_total_quantity( $package ) {
+			return (float) array_sum( wp_list_pluck( $this->get_items( $package ), 'quantity' ) );
+		}
+
+		/**
+		 * Check state.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @param string $value   States, one per line: the name, or the country code and the state code, e.g., `US:CA`.
+		 * @param array  $package Package.
+		 *
+		 * @return bool
+		 */
+		public function check_state( $value, $package ) {
+			$country = $this->get_destination( $package, 'country' );
+			$state   = $this->get_destination( $package, 'state' );
+			if ( '' === $state ) {
+				return false;
+			}
+			$states = WC()->countries->get_states( $country );
+			$name   = html_entity_decode( ( is_array( $states ) && isset( $states[ $state ] ) ? $states[ $state ] : $state ), ENT_QUOTES, 'UTF-8' );
+			$lines  = array_map( 'wc_strtolower', $this->get_lines( $value ) );
+			return (
+				in_array( wc_strtolower( $name ), $lines, true ) ||
+				in_array( wc_strtolower( $country . ':' . $state ), $lines, true )
+			);
+		}
+
+		/**
+		 * Check postcode.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @param string $value   Postcodes, one per line, in the same format as in the WooCommerce shipping zones.
+		 * @param array  $package Package.
+		 *
+		 * @return bool
+		 */
+		public function check_postcode( $value, $package ) {
+			$postcode = $this->get_destination( $package, 'postcode' );
+			if ( '' === $postcode ) {
+				return false;
+			}
+			$objects = array();
+			foreach ( $this->get_lines( $value ) as $i => $line ) {
+				$objects[] = (object) array(
+					'id'   => $i,
+					'code' => wc_normalize_postcode( $line ),
+				);
+			}
+			return ( array() !== wc_postcode_location_matcher( $postcode, $objects, 'id', 'code', $this->get_destination( $package, 'country' ) ) );
+		}
+
+		/**
+		 * Check coupon.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @param string $value   Coupon codes, one per line.
+		 * @param array  $package Package.
+		 *
+		 * @return bool
+		 */
+		public function check_coupon( $value, $package ) {
+			$coupons = ( $package['applied_coupons'] ?? ( isset( WC()->cart ) ? WC()->cart->get_applied_coupons() : array() ) );
+			$lines   = $this->get_lines( $value );
+			foreach ( (array) $coupons as $coupon ) {
+				if ( $this->is_in_list( $coupon, $lines ) ) {
+					return true;
+				}
+			}
+			return false;
+		}
+
+		/**
+		 * Get the rates to hide because free shipping is available.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @param array $rates Rates.
+		 *
+		 * @return array Rate keys.
+		 */
+		public function get_rates_hidden_by_free_shipping( $rates ) {
+			if ( 'yes' !== get_option( 'wpjup_wc_cond_shipping_free_only', 'no' ) ) {
+				return array();
+			}
+
+			$is_zero_free = ( 'yes' === get_option( 'wpjup_wc_cond_shipping_free_only_zero_cost', 'no' ) );
+			$keep_pickup  = ( 'yes' === get_option( 'wpjup_wc_cond_shipping_free_only_keep_pickup', 'yes' ) );
+			$keep_methods = (array) get_option( 'wpjup_wc_cond_shipping_free_only_keep_methods', array() );
+			$is_available = false;
+			$hide         = array();
+
+			foreach ( $rates as $rate_key => $rate ) {
+				$is_pickup = in_array( $rate->method_id, array( 'local_pickup', 'pickup_location' ), true );
+				if (
+					'free_shipping' === $rate->method_id ||
+					( $is_zero_free && ! $is_pickup && $this->is_equal( (float) $rate->cost, 0 ) )
+				) {
+					$is_available = true;
+				} elseif (
+					! ( $is_pickup && $keep_pickup ) &&
+					! in_array( apply_filters( 'alg_wc_cond_shipping_method_id', $rate->method_id, $rate ), $keep_methods, true )
+				) {
+					$hide[] = $rate_key;
+				}
+			}
+
+			return ( $is_available ? $hide : array() );
+		}
+
+		/**
+		 * Check city.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @param string $value Cities, one per line.
+		 *
+		 * @return bool
+		 */
+		public function check_city( $value ) {
+			$city   = $this->get_customer_city();
+			$cities = array_map( 'strtoupper', array_map( 'trim', explode( "\n", $value ) ) );
+			if ( $this->city_any_case && function_exists( 'mb_strtoupper' ) ) {
+				$city   = mb_strtoupper( $city, 'UTF-8' );
+				$cities = array_map(
+					function ( $_city ) {
+						return mb_strtoupper( $_city, 'UTF-8' );
+					},
+					$cities
+				);
+			}
+			return in_array( $city, $cities, true );
+		}
+
+		/**
+		 * Check user role.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @param array $value User roles.
+		 *
+		 * @return bool
+		 */
+		public function check_user_role( $value ) {
+			if ( $this->check_all_user_roles ) {
+				$roles = array_filter( (array) wp_get_current_user()->roles );
+				if ( ! empty( $roles ) ) {
+					return ( array() !== array_intersect( $roles, $value ) );
+				}
+			}
+			return in_array( $this->get_customer_role(), $value, true );
 		}
 
 		/**
@@ -462,6 +814,47 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Core' ) ) :
 				}
 			}
 			return false;
+		}
+
+		/**
+		 * Get everything the enabled conditions depend on, except the package itself.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @return array Empty if the package is enough.
+		 */
+		public function get_state() {
+			$state = array();
+
+			// Payment method.
+			if (
+				$this->is_condition_enabled( 'payment_gateways_incl' ) ||
+				$this->is_condition_enabled( 'payment_gateways_excl' )
+			) {
+				$state['payment_gateway'] = $this->get_current_payment_gateway();
+			}
+
+			// Time ranges.
+			$do_debug       = $this->do_debug;
+			$this->do_debug = false;
+			foreach ( array( 'date_time_incl', 'date_time_excl' ) as $condition ) {
+				if ( $this->is_condition_enabled( $condition ) ) {
+					foreach ( (array) get_option( "wpjup_wc_cond_shipping_{$condition}_method", array() ) as $method_id => $value ) {
+						if ( ! empty( $value ) && is_string( $value ) ) {
+							$state[ $condition ][ $method_id ] = $this->check_date_time( $value );
+						}
+					}
+				}
+			}
+			$this->do_debug = $do_debug;
+
+			// Cart instead of package.
+			if ( $this->cart_instead_of_package && isset( WC()->cart ) ) {
+				$state['cart'] = array( WC()->cart->get_cart_hash(), WC()->cart->cart_contents_total );
+			}
+
+			return apply_filters( 'alg_wc_cond_shipping_state', $state );
 		}
 
 		/**
@@ -575,6 +968,13 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Core' ) ) :
 					} else {
 						continue;
 					}
+				}
+
+				if ( $validate_all_for_include && $this->validate_all_one_term ) {
+					if ( array() === array_intersect( array_map( 'intval', wp_list_pluck( $product_terms, 'term_id' ) ), array_map( 'intval', $product_ids ) ) ) {
+						return false;
+					}
+					continue;
 				}
 
 				foreach ( $product_terms as $product_term ) {
@@ -742,18 +1142,27 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Core' ) ) :
 		/**
 		 * Get customer city.
 		 *
-		 * @version 2.2.0
+		 * @version 2.3.0
 		 * @since   1.0.0
 		 *
 		 * @todo (dev) Billing city, session, base city: make it optional || remove?
 		 * @todo (dev) Do we need `'' !== $_REQUEST[ $key ]` and `'' !== $customer[ $key ]` (i.e., '' vs `get_base_city`)?
 		 */
 		public function get_customer_city() {
+			// Block checkout may change the address and recalculate the rates in the same request.
+			if ( is_callable( array( WC(), 'is_store_api_request' ) ) && WC()->is_store_api_request() ) {
+				$this->customer_city = null;
+			}
+
 			if ( ! isset( $this->customer_city ) ) {
 				$source_for_debug = '';
 
 				// Try to get it from `$_REQUEST`.
-				$keys = array( 's_city', 'shipping_city', 'city', 'billing_city' );
+				$keys = (
+					$this->is_shipping_to_billing_address() ?
+					array( 's_city', 'billing_city', 'shipping_city', 'city' ) :
+					array( 's_city', 'shipping_city', 'city', 'billing_city' )
+				);
 				foreach ( $keys as $key ) {
 					if ( isset( $_REQUEST[ $key ] ) && '' !== $_REQUEST[ $key ] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 						$this->customer_city = sanitize_text_field( wp_unslash( $_REQUEST[ $key ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -801,6 +1210,28 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Core' ) ) :
 			}
 
 			return $this->customer_city;
+		}
+
+		/**
+		 * Is the order being placed on the classic checkout, with "Ship to a different address?" not ticked.
+		 *
+		 * The hidden shipping fields are still submitted then, e.g., with the city of an older order.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @return bool
+		 */
+		public function is_shipping_to_billing_address() {
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended
+			return (
+				isset( $_REQUEST['woocommerce-process-checkout-nonce'], $_REQUEST['billing_city'] ) &&
+				(
+					empty( $_REQUEST['ship_to_different_address'] ) ||
+					wc_ship_to_billing_address_only()
+				)
+			);
+			// phpcs:enable WordPress.Security.NonceVerification.Recommended
 		}
 	}
 
