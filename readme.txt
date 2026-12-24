@@ -70,7 +70,7 @@ With the Pro version you can also:
 
 == Changelog ==
 
-= 2.3.0 - 23/12/2026 =
+= 2.3.0 - 24/12/2026 =
 * Feature - "Cart Weight", "Cart Quantity", "Countries", "States", "Postcodes" and "Coupons" sections added.
 * Feature - "Free Shipping" section added: hide other shipping methods when free shipping is available.
 * Feature - General - "No shipping methods message" option added.
