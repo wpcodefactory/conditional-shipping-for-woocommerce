@@ -2,7 +2,7 @@
 /**
  * WPFactory Conditional Shipping for WooCommerce - Settings
  *
- * @version 2.3.0
+ * @version 2.3.1
  * @since   1.0.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Settings' ) ) :
 	/**
 	 * Alg_WC_Conditional_Shipping_Settings class.
 	 *
-	 * @version 2.3.0
+	 * @version 2.3.1
 	 * @since   1.0.0
 	 */
 	class Alg_WC_Conditional_Shipping_Settings extends WC_Settings_Page {
@@ -129,7 +129,7 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Settings' ) ) :
 		 *
 		 * The `wpfam-woocommerce-layout__header` class is needed by the script of the WPFactory menu library.
 		 *
-		 * @version 2.3.0
+		 * @version 2.3.1
 		 * @since   2.3.0
 		 */
 		public function output_header() {
@@ -142,6 +142,13 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Settings' ) ) :
 
 			$sections = $this->get_sections();
 			$has_tabs = ( count( $sections ) > 1 );
+			$groups   = $this->get_section_groups( $sections );
+			$current  = array();
+			foreach ( $groups as $group ) {
+				if ( isset( $group['sections'][ (string) $current_section ] ) ) {
+					$current = $group;
+				}
+			}
 			?>
 			<div class="wpfam-woocommerce-layout__header alg-wc-cs-header<?php echo ( $has_tabs ? ' has-tabs' : '' ); ?>">
 				<div class="alg-wc-cs-header__top">
@@ -162,17 +169,94 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Settings' ) ) :
 				</div>
 				<?php if ( $has_tabs ) : ?>
 					<nav class="alg-wc-cs-header__tabs" aria-label="<?php esc_attr_e( 'Settings sections', 'conditional-shipping-for-woocommerce' ); ?>">
-						<?php foreach ( $sections as $id => $label ) : ?>
-							<a href="<?php echo esc_url( admin_url( 'admin.php?page=wc-settings&tab=' . $this->id . '&section=' . sanitize_title( $id ) ) ); ?>"<?php echo ( (string) $current_section === (string) $id ? ' class="current" aria-current="page"' : '' ); ?>><?php echo esc_html( $label ); ?></a>
+						<?php foreach ( $groups as $group ) : ?>
+							<a href="<?php echo esc_url( $this->get_section_url( key( $group['sections'] ) ) ); ?>"<?php echo ( $group === $current ? ' class="current" aria-current="' . ( count( $group['sections'] ) > 1 ? 'true' : 'page' ) . '"' : '' ); ?>><?php echo esc_html( $group['title'] ); ?></a>
 						<?php endforeach; ?>
 					</nav>
+					<?php if ( $current && count( $current['sections'] ) > 1 ) : ?>
+						<nav class="alg-wc-cs-header__subtabs" aria-label="<?php echo esc_attr( $current['title'] ); ?>">
+							<?php foreach ( $current['sections'] as $id => $label ) : ?>
+								<a href="<?php echo esc_url( $this->get_section_url( $id ) ); ?>"<?php echo ( (string) $current_section === (string) $id ? ' class="current" aria-current="page"' : '' ); ?>><?php echo esc_html( $label ); ?></a>
+							<?php endforeach; ?>
+						</nav>
+					<?php endif; ?>
 					<?php
-					// Phones: the row of tabs starts at the open tab.
-					wp_print_inline_script_tag( "( function ( tabs ) { var tab = tabs.querySelector( '.current' ); if ( tab && tabs.scrollWidth > tabs.clientWidth ) { tab.scrollIntoView( { block: 'nearest', inline: 'center' } ); } } )( document.querySelector( '.alg-wc-cs-header__tabs' ) );" );
+					// Phones: each row of tabs starts at the open tab.
+					wp_print_inline_script_tag( "document.querySelectorAll( '.alg-wc-cs-header nav' ).forEach( function ( tabs ) { var tab = tabs.querySelector( '.current' ); if ( tab && tabs.scrollWidth > tabs.clientWidth ) { tab.scrollIntoView( { block: 'nearest', inline: 'center' } ); } } );" );
 					?>
 				<?php endif; ?>
 			</div>
 			<?php
+		}
+
+		/**
+		 * Get URL of a settings section.
+		 *
+		 * @version 2.3.1
+		 * @since   2.3.1
+		 *
+		 * @param string $id Section ID.
+		 *
+		 * @return string
+		 */
+		public function get_section_url( $id ) {
+			return admin_url( 'admin.php?page=wc-settings&tab=' . $this->id . '&section=' . sanitize_title( $id ) );
+		}
+
+		/**
+		 * Get section groups: the tabs in the bar at the top.
+		 *
+		 * A section that is not in a group gets its own tab. The order of the sections is not changed inside a group.
+		 *
+		 * @version 2.3.1
+		 * @since   2.3.1
+		 *
+		 * @param array $sections Sections.
+		 *
+		 * @return array
+		 */
+		public function get_section_groups( $sections ) {
+			$titles = array(
+				'cart'     => __( 'Cart', 'conditional-shipping-for-woocommerce' ),
+				'location' => __( 'Location', 'conditional-shipping-for-woocommerce' ),
+				'customer' => __( 'Customer', 'conditional-shipping-for-woocommerce' ),
+				'product'  => __( 'Product', 'conditional-shipping-for-woocommerce' ),
+			);
+
+			$section_groups = apply_filters(
+				'alg_wc_cond_shipping_section_groups',
+				array(
+					'order_amount'           => 'cart',
+					'cart_weight'            => 'cart',
+					'cart_quantity'          => 'cart',
+					'coupon'                 => 'cart',
+					'city'                   => 'location',
+					'country'                => 'location',
+					'state'                  => 'location',
+					'postcode'               => 'location',
+					'user_role'              => 'customer',
+					'user_id'                => 'customer',
+					'user_membership'        => 'customer',
+					'product'                => 'product',
+					'product_cat'            => 'product',
+					'product_tag'            => 'product',
+					'product_shipping_class' => 'product',
+				)
+			);
+
+			$groups = array();
+			foreach ( $sections as $id => $label ) {
+				$group = ( isset( $section_groups[ $id ], $titles[ $section_groups[ $id ] ] ) ? $section_groups[ $id ] : '' );
+				$key   = ( '' !== $group ? 'group_' . $group : 'section_' . $id );
+				if ( ! isset( $groups[ $key ] ) ) {
+					$groups[ $key ] = array(
+						'title'    => ( '' !== $group ? $titles[ $group ] : $label ),
+						'sections' => array(),
+					);
+				}
+				$groups[ $key ]['sections'][ $id ] = $label;
+			}
+			return $groups;
 		}
 
 		/**

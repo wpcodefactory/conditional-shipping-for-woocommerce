@@ -3,7 +3,7 @@
  *
  * Loaded on the plugin's own settings tab only.
  *
- * @version 2.3.0
+ * @version 2.3.1
  * @since   2.3.0
  *
  * @author WPFactory
@@ -98,6 +98,36 @@
 
 .alg-wc-cs-header__tabs a.current {
 	border-color: var(--wp-admin-theme-color, #2271b1);
+	color: #1d2327;
+	font-weight: 600;
+}
+
+/* The sections of the open tab. */
+.alg-wc-cs-header__subtabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 0 -22px;
+	padding: 8px 14px;
+	border-top: 1px solid #e0e0e0;
+}
+
+.alg-wc-cs-header__subtabs a {
+	padding: 5px 8px;
+	border-radius: 4px;
+	color: #50575e;
+	font-size: 13px;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.alg-wc-cs-header__subtabs a:hover {
+	color: var(--wp-admin-theme-color, #2271b1);
+}
+
+.alg-wc-cs-header__subtabs a.current {
+	background: #f0f6fc;
+	background: color-mix(in srgb, var(--wp-admin-theme-color, #2271b1) 10%, #fff);
 	color: #1d2327;
 	font-weight: 600;
 }
@@ -395,9 +425,15 @@ a.alg-wc-cs-pro-badge:focus {
 		padding-inline-start: 54px;
 	}
 
-	.alg-wc-cs-header__tabs {
+	.alg-wc-cs-header__tabs,
+	.alg-wc-cs-header__subtabs {
 		flex-wrap: nowrap;
 		overflow: auto hidden;
+	}
+
+	.alg-wc-cs-header__subtabs {
+		margin: 0 -10px;
+		padding: 8px 2px;
 	}
 
 	.alg-wc-cs-header__tabs a {

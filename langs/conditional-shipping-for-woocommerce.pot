@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Conditional Shipping for WooCommerce: Restrict Shipping Options by Anything 2.3.0\n"
+"Project-Id-Version: Conditional Shipping for WooCommerce: Restrict Shipping Options by Anything 2.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/conditional-shipping-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T12:11:24+00:00\n"
+"POT-Creation-Date: 2026-12-24T12:44:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: conditional-shipping-for-woocommerce\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: conditional-shipping-for-woocommerce.php
 #: includes/class-alg-wc-cs.php:245
-#: includes/settings/class-alg-wc-cs-settings.php:150
+#: includes/settings/class-alg-wc-cs-settings.php:157
 msgid "Conditional Shipping for WooCommerce: Restrict Shipping Options by Anything"
 msgstr ""
 
@@ -284,102 +284,102 @@ msgstr ""
 msgid "Conditional Shipping"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:93
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:116
 msgid "Package Size"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:95
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:118
 msgid "Minimum Package Volume"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:96
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:119
 msgid "Maximum Package Volume"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:97
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:120
 msgid "Minimum Longest Side"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:98
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:121
 msgid "Maximum Longest Side"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:102
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:125
 #: includes/settings/class-alg-wc-cs-settings-general.php:433
 msgid "Stock"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:104
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:127
 msgid "Require Stock Status"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:105
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:128
 msgid "Exclude Stock Status"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:109
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:132
 msgid "Customer Orders"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:111
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:134
 msgid "Require Customer Type"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:112
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:135
 msgid "Minimum Customer Orders"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:113
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:136
 msgid "Maximum Customer Orders"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:117
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:140
 msgid "Customer Emails"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:119
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:142
 msgid "Require Customer Emails"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:120
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:143
 msgid "Exclude Customer Emails"
 msgstr ""
 
 #. Translators: %s: Dimension unit.
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:378
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:401
 #, php-format
 msgid "Sizes are in %s. The volume is the length, width and height of each product multiplied, for all products in the cart together. Products without dimensions count as zero."
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:383
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:406
 msgid "One matching product in the cart is enough, unless \"Require all\" is enabled in the \"General\" section."
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:386
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:409
 msgid "Only paid orders of customers who are logged in are counted. Guests count as new customers."
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:389
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:412
 msgid "The billing email is checked. Until the customer enters it, the \"Require\" condition hides the shipping method."
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:419
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:442
 msgid "In stock"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:420
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:443
 msgid "On backorder"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:432
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:455
 msgid "New customer"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:433
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:456
 msgid "Returning customer"
 msgstr ""
 
-#: includes/pro/class-alg-wc-cs-pro-conditions.php:437
+#: includes/pro/class-alg-wc-cs-pro-conditions.php:460
 msgid "Enter emails, one per line. \"*\" stands for any text, for example, \"*@example.com\" for all emails of a company."
 msgstr ""
 
@@ -1055,80 +1055,96 @@ msgid "Shows you, on your own cart and checkout pages, why each shipping method 
 msgstr ""
 
 #. Translators: %s: Version number.
-#: includes/settings/class-alg-wc-cs-settings.php:154
+#: includes/settings/class-alg-wc-cs-settings.php:161
 #, php-format
 msgid "Version %s"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:159
+#: includes/settings/class-alg-wc-cs-settings.php:166
 msgid "Documentation"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:160
+#: includes/settings/class-alg-wc-cs-settings.php:167
 msgid "Support"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:164
+#: includes/settings/class-alg-wc-cs-settings.php:171
 msgid "Settings sections"
 msgstr ""
 
+#: includes/settings/class-alg-wc-cs-settings.php:220
+msgid "Cart"
+msgstr ""
+
 #: includes/settings/class-alg-wc-cs-settings.php:221
-#: includes/settings/class-alg-wc-cs-settings.php:257
-msgid "Pro"
+msgid "Location"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:260
-msgid "Unlock with Pro"
+#: includes/settings/class-alg-wc-cs-settings.php:222
+msgid "Customer"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:297
-msgid "Raise, lower or set shipping prices by rule"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cs-settings.php:298
-msgid "Change shipping method titles by rule"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cs-settings.php:299
-msgid "Different conditions for each shipping method in each zone"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cs-settings.php:300
-msgid "Conditions for package size and stock"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cs-settings.php:301
-msgid "Conditions for new and returning customers"
-msgstr ""
-
-#: includes/settings/class-alg-wc-cs-settings.php:302
-msgid "Rule tester: see why a method is shown or hidden"
+#: includes/settings/class-alg-wc-cs-settings.php:223
+msgid "Product"
 msgstr ""
 
 #: includes/settings/class-alg-wc-cs-settings.php:305
+#: includes/settings/class-alg-wc-cs-settings.php:341
+msgid "Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:344
+msgid "Unlock with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:381
+msgid "Raise, lower or set shipping prices by rule"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:382
+msgid "Change shipping method titles by rule"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:383
+msgid "Different conditions for each shipping method in each zone"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:384
+msgid "Conditions for package size and stock"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:385
+msgid "Conditions for new and returning customers"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:386
+msgid "Rule tester: see why a method is shown or hidden"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:389
 msgid "Do more with Pro"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:307
+#: includes/settings/class-alg-wc-cs-settings.php:391
 msgid "Get the Pro version"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:323
+#: includes/settings/class-alg-wc-cs-settings.php:407
 msgid "Reset Settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:328
+#: includes/settings/class-alg-wc-cs-settings.php:412
 msgid "Reset section settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:329
+#: includes/settings/class-alg-wc-cs-settings.php:413
 msgid "Reset"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:330
+#: includes/settings/class-alg-wc-cs-settings.php:414
 msgid "Check the box and save changes to reset."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:370
+#: includes/settings/class-alg-wc-cs-settings.php:454
 msgid "Your settings have been reset."
 msgstr ""

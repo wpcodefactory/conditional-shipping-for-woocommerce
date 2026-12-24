@@ -3,7 +3,7 @@
  * Plugin Name: Conditional Shipping for WooCommerce: Restrict Shipping Options by Anything
  * Plugin URI: https://wpfactory.com/item/conditional-shipping-for-woocommerce/
  * Description: Set conditions for WooCommerce shipping methods to show up.
- * Version: 2.3.0
+ * Version: 2.3.1
  * Author: WPFactory
  * Author URI: https://wpfactory.com
  * Requires at least: 4.4
@@ -48,7 +48,7 @@ if ( 'conditional-shipping-for-woocommerce.php' === basename( __FILE__ ) ) {
 /**
  * Plugin version.
  */
-defined( 'ALG_WC_CONDITIONAL_SHIPPING_VERSION' ) || define( 'ALG_WC_CONDITIONAL_SHIPPING_VERSION', '2.3.0' );
+defined( 'ALG_WC_CONDITIONAL_SHIPPING_VERSION' ) || define( 'ALG_WC_CONDITIONAL_SHIPPING_VERSION', '2.3.1' );
 
 /**
  * Plugin file.
