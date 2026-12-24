@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T10:49:18+00:00\n"
+"POT-Creation-Date: 2026-12-24T12:11:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: conditional-shipping-for-woocommerce\n"
@@ -17,6 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: conditional-shipping-for-woocommerce.php
 #: includes/class-alg-wc-cs.php:245
+#: includes/settings/class-alg-wc-cs-settings.php:150
 msgid "Conditional Shipping for WooCommerce: Restrict Shipping Options by Anything"
 msgstr ""
 
@@ -279,7 +280,7 @@ msgstr ""
 
 #: includes/class-alg-wc-cs.php:244
 #: includes/settings/class-alg-wc-cs-settings-general.php:148
-#: includes/settings/class-alg-wc-cs-settings.php:35
+#: includes/settings/class-alg-wc-cs-settings.php:45
 msgid "Conditional Shipping"
 msgstr ""
 
@@ -1053,22 +1054,81 @@ msgstr ""
 msgid "Shows you, on your own cart and checkout pages, why each shipping method is shown or hidden."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:62
+#. Translators: %s: Version number.
+#: includes/settings/class-alg-wc-cs-settings.php:154
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:159
+msgid "Documentation"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:160
+msgid "Support"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:164
+msgid "Settings sections"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:221
+#: includes/settings/class-alg-wc-cs-settings.php:257
+msgid "Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:260
+msgid "Unlock with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:297
+msgid "Raise, lower or set shipping prices by rule"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:298
+msgid "Change shipping method titles by rule"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:299
+msgid "Different conditions for each shipping method in each zone"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:300
+msgid "Conditions for package size and stock"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:301
+msgid "Conditions for new and returning customers"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:302
+msgid "Rule tester: see why a method is shown or hidden"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:305
+msgid "Do more with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:307
+msgid "Get the Pro version"
+msgstr ""
+
+#: includes/settings/class-alg-wc-cs-settings.php:323
 msgid "Reset Settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:67
+#: includes/settings/class-alg-wc-cs-settings.php:328
 msgid "Reset section settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:68
+#: includes/settings/class-alg-wc-cs-settings.php:329
 msgid "Reset"
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:69
+#: includes/settings/class-alg-wc-cs-settings.php:330
 msgid "Check the box and save changes to reset."
 msgstr ""
 
-#: includes/settings/class-alg-wc-cs-settings.php:109
+#: includes/settings/class-alg-wc-cs-settings.php:370
 msgid "Your settings have been reset."
 msgstr ""

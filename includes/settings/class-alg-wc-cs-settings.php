@@ -2,7 +2,7 @@
 /**
  * WPFactory Conditional Shipping for WooCommerce - Settings
  *
- * @version 2.1.0
+ * @version 2.3.0
  * @since   1.0.0
  *
  * @author WPFactory
@@ -17,15 +17,25 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Settings' ) ) :
 	/**
 	 * Alg_WC_Conditional_Shipping_Settings class.
 	 *
-	 * @version 2.1.0
+	 * @version 2.3.0
 	 * @since   1.0.0
 	 */
 	class Alg_WC_Conditional_Shipping_Settings extends WC_Settings_Page {
 
 		/**
+		 * Is the bar at the top of the page printed.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @var bool
+		 */
+		protected $is_header_printed = false;
+
+		/**
 		 * Constructor.
 		 *
-		 * @version 2.1.0
+		 * @version 2.3.0
 		 * @since   1.0.0
 		 *
 		 * @todo (dev) `width:100%;`?
@@ -45,6 +55,257 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Settings' ) ) :
 			}
 			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-cs-settings-free-shipping.php';
 			do_action( 'alg_wc_cond_shipping_settings_sections_loaded' );
+
+			// Page.
+			add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_style' ) );
+			add_action( 'all_admin_notices', array( $this, 'output_header' ), 1 );
+			add_action( 'woocommerce_admin_field_alg_wc_cs_card_start', array( $this, 'output_card_start' ) );
+			add_action( 'woocommerce_admin_field_alg_wc_cs_card_end', array( $this, 'output_card_end' ) );
+		}
+
+		/**
+		 * Is it the plugin's settings page.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @return bool
+		 */
+		public function is_settings_page() {
+			// phpcs:disable WordPress.Security.NonceVerification.Recommended
+			return (
+				isset( $_GET['page'], $_GET['tab'] ) &&
+				'wc-settings' === sanitize_text_field( wp_unslash( $_GET['page'] ) ) &&
+				$this->id === sanitize_text_field( wp_unslash( $_GET['tab'] ) )
+			);
+			// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		}
+
+		/**
+		 * Enqueue the style of the plugin's settings page.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 */
+		public function enqueue_style() {
+			if ( ! $this->is_settings_page() ) {
+				return;
+			}
+			$file = 'assets/css/alg-wc-cs-admin.css';
+			wp_enqueue_style(
+				'alg-wc-cs-admin',
+				plugins_url( $file, ALG_WC_CONDITIONAL_SHIPPING_FILE ),
+				array(),
+				alg_wc_cond_shipping()->version . '.' . filemtime( plugin_dir_path( ALG_WC_CONDITIONAL_SHIPPING_FILE ) . $file ) // Caches must not serve an older file.
+			);
+		}
+
+		/**
+		 * Remove the title that the WPFactory menu library prints on this page: the bar has the logo and the name.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 */
+		public function remove_library_title() {
+			global $wp_filter;
+			if ( empty( $wp_filter['all_admin_notices'] ) ) {
+				return;
+			}
+			foreach ( $wp_filter['all_admin_notices']->callbacks as $priority => $callbacks ) {
+				foreach ( $callbacks as $callback ) {
+					if (
+						is_array( $callback['function'] ) &&
+						is_a( $callback['function'][0], '\WPFactory\WPFactory_Admin_Menu\WC_Settings_Menu_Item_Swapper' ) &&
+						'add_page_title' === $callback['function'][1]
+					) {
+						remove_action( 'all_admin_notices', $callback['function'], $priority );
+					}
+				}
+			}
+		}
+
+		/**
+		 * Output the bar at the top of the page: logo, name, version, links and tabs.
+		 *
+		 * The `wpfam-woocommerce-layout__header` class is needed by the script of the WPFactory menu library.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 */
+		public function output_header() {
+			global $current_section;
+			if ( ! $this->is_settings_page() ) {
+				return;
+			}
+			$this->remove_library_title();
+			$this->is_header_printed = true;
+
+			$sections = $this->get_sections();
+			$has_tabs = ( count( $sections ) > 1 );
+			?>
+			<div class="wpfam-woocommerce-layout__header alg-wc-cs-header<?php echo ( $has_tabs ? ' has-tabs' : '' ); ?>">
+				<div class="alg-wc-cs-header__top">
+					<img src="<?php echo esc_url( plugins_url( 'assets/images/icon.svg', ALG_WC_CONDITIONAL_SHIPPING_FILE ) ); ?>" alt="" width="40" height="40">
+					<div class="alg-wc-cs-header__name">
+						<h1><?php esc_html_e( 'Conditional Shipping for WooCommerce: Restrict Shipping Options by Anything', 'conditional-shipping-for-woocommerce' ); ?></h1>
+						<span>
+							<?php
+							/* Translators: %s: Version number. */
+							echo esc_html( sprintf( __( 'Version %s', 'conditional-shipping-for-woocommerce' ), alg_wc_cond_shipping()->version ) );
+							?>
+						</span>
+					</div>
+					<div class="alg-wc-cs-header__links">
+						<a href="https://wpfactory.com/docs/conditional-shipping/" target="_blank"><?php esc_html_e( 'Documentation', 'conditional-shipping-for-woocommerce' ); ?></a>
+						<a href="https://wpfactory.com/contact-us/" target="_blank"><?php esc_html_e( 'Support', 'conditional-shipping-for-woocommerce' ); ?></a>
+					</div>
+				</div>
+				<?php if ( $has_tabs ) : ?>
+					<nav class="alg-wc-cs-header__tabs" aria-label="<?php esc_attr_e( 'Settings sections', 'conditional-shipping-for-woocommerce' ); ?>">
+						<?php foreach ( $sections as $id => $label ) : ?>
+							<a href="<?php echo esc_url( admin_url( 'admin.php?page=wc-settings&tab=' . $this->id . '&section=' . sanitize_title( $id ) ) ); ?>"<?php echo ( (string) $current_section === (string) $id ? ' class="current" aria-current="page"' : '' ); ?>><?php echo esc_html( $label ); ?></a>
+						<?php endforeach; ?>
+					</nav>
+					<?php
+					// Phones: the row of tabs starts at the open tab.
+					wp_print_inline_script_tag( "( function ( tabs ) { var tab = tabs.querySelector( '.current' ); if ( tab && tabs.scrollWidth > tabs.clientWidth ) { tab.scrollIntoView( { block: 'nearest', inline: 'center' } ); } } )( document.querySelector( '.alg-wc-cs-header__tabs' ) );" );
+					?>
+				<?php endif; ?>
+			</div>
+			<?php
+		}
+
+		/**
+		 * Output sections. They are the tabs in the bar at the top.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 */
+		public function output_sections() {
+			if ( ! $this->is_header_printed ) {
+				parent::output_sections();
+			}
+		}
+
+		/**
+		 * Output.
+		 *
+		 * Each settings section is printed as a card. The settings themselves are not changed.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 */
+		public function output() {
+			$pro_box = apply_filters( 'alg_wc_cond_shipping_settings', $this->get_pro_box_html() );
+			$is_free = ( '' !== $pro_box );
+			$badges  = array();
+			$fields  = array();
+			$is_pro  = false;
+
+			foreach ( $this->get_settings() as $field ) {
+				if ( 'title' === $field['type'] ) {
+					$is_pro   = ( $is_free && 'alg_wc_cond_shipping_more_options' === $field['id'] );
+					$fields[] = array(
+						'type'   => 'alg_wc_cs_card_start',
+						'is_pro' => $is_pro,
+						'title'  => $field['title'],
+						'desc'   => ( isset( $field['desc'] ) ? $field['desc'] : '' ),
+					);
+					if ( $is_pro ) {
+						$field['title'] = '';
+						$field['desc']  = '';
+					}
+				}
+				if ( $is_free && ! $is_pro && ! empty( $field['custom_attributes']['disabled'] ) && ! empty( $field['title'] ) ) {
+					$title                      = esc_html( $field['title'] );
+					$badges[ $title . '</th>' ] = $title . ' <a class="alg-wc-cs-pro-badge" target="_blank" href="' . esc_url( $this->get_pro_url() ) . '">' . esc_html__( 'Pro', 'conditional-shipping-for-woocommerce' ) . '</a></th>';
+				}
+				$fields[] = $field;
+				if ( 'sectionend' === $field['type'] ) {
+					$fields[] = array( 'type' => 'alg_wc_cs_card_end' );
+				}
+			}
+
+			ob_start();
+			WC_Admin_Settings::output_fields( $fields );
+			$html = ob_get_clean();
+
+			echo '<div class="alg-wc-cs' . ( $is_free ? ' has-pro-box' : '' ) . '">';
+			echo wp_kses_post( $pro_box );
+			echo '<div class="alg-wc-cs-main">';
+			echo ( ! empty( $badges ) ? strtr( $html, $badges ) : $html ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Printed and escaped by WooCommerce.
+			echo '</div></div>';
+		}
+
+		/**
+		 * Output card start.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @param array $field Field.
+		 */
+		public function output_card_start( $field ) {
+			if ( empty( $field['is_pro'] ) ) {
+				echo '<div class="alg-wc-cs-card">';
+				return;
+			}
+			?>
+			<div class="alg-wc-cs-card is-pro">
+				<div class="alg-wc-cs-pro-head">
+					<div>
+						<h2><?php echo esc_html( $field['title'] ); ?> <span class="alg-wc-cs-pro-badge"><?php esc_html_e( 'Pro', 'conditional-shipping-for-woocommerce' ); ?></span></h2>
+						<p><?php echo wp_kses_post( $field['desc'] ); ?></p>
+					</div>
+					<a class="button" target="_blank" href="<?php echo esc_url( $this->get_pro_url() ); ?>"><?php esc_html_e( 'Unlock with Pro', 'conditional-shipping-for-woocommerce' ); ?></a>
+				</div>
+			<?php
+		}
+
+		/**
+		 * Output card end.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 */
+		public function output_card_end() {
+			echo '</div>';
+		}
+
+		/**
+		 * Get URL of the Pro version.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @return string
+		 */
+		public function get_pro_url() {
+			return 'https://wpfactory.com/item/conditional-shipping-for-woocommerce/';
+		}
+
+		/**
+		 * Get "Do more with Pro" box HTML.
+		 *
+		 * @version 2.3.0
+		 * @since   2.3.0
+		 *
+		 * @return string
+		 */
+		public function get_pro_box_html() {
+			$features = array(
+				__( 'Raise, lower or set shipping prices by rule', 'conditional-shipping-for-woocommerce' ),
+				__( 'Change shipping method titles by rule', 'conditional-shipping-for-woocommerce' ),
+				__( 'Different conditions for each shipping method in each zone', 'conditional-shipping-for-woocommerce' ),
+				__( 'Conditions for package size and stock', 'conditional-shipping-for-woocommerce' ),
+				__( 'Conditions for new and returning customers', 'conditional-shipping-for-woocommerce' ),
+				__( 'Rule tester: see why a method is shown or hidden', 'conditional-shipping-for-woocommerce' ),
+			);
+			return '<div class="alg-wc-cs-card alg-wc-cs-pro-box">' .
+				'<h2>' . esc_html__( 'Do more with Pro', 'conditional-shipping-for-woocommerce' ) . '</h2>' .
+				'<ul><li>' . implode( '</li><li>', array_map( 'esc_html', $features ) ) . '</li></ul>' .
+				'<a class="button button-primary" target="_blank" href="' . esc_url( $this->get_pro_url() ) . '">' . esc_html__( 'Get the Pro version', 'conditional-shipping-for-woocommerce' ) . '</a>' .
+			'</div>';
 		}
 
 		/**

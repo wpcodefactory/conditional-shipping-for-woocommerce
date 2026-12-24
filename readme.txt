@@ -89,6 +89,7 @@ With the Pro version you can also:
 * Dev - Admin - Warnings added for values that cannot work.
 * Dev - Users - Customer search is used in stores with more than 500 users.
 * Dev - Pro - Shipping instances - Pickup locations of the block checkout added.
+* Dev - Admin - Settings page restyled: header with tabs, cards and switches. The settings are the same.
 * Dev - Cart and Checkout blocks compatibility declared.
 * Dev - WPFactory Cross-Selling - Library updated (to v1.2.4).
 * Dev - WPFactory Key Manager - Library updated (to v1.1.2).
