@@ -3,7 +3,7 @@ Contributors: wpcodefactory, anbinder, karzin, omardabbas
 Tags: woocommerce, shipping, woocommerce shipping, conditional shipping, shipping method
 Requires at least: 4.4
 Tested up to: 7.2
-Stable tag: 2.3.1
+Stable tag: 2.3.2
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -69,6 +69,13 @@ With the Pro version you can also:
 3. Start by visiting plugin settings at "WPFactory > Conditional Shipping".
 
 == Changelog ==
+
+= 2.3.2 - 28/12/2026 =
+* Fix - Product Shipping Classes - "No shipping class" is now saved.
+* Fix - Pro - Prices and Titles - "No shipping class" is now saved.
+* Fix - Additional notices are now shown for all packages of the cart, not only for the last one.
+* Fix - Admin - Settings page error in WordPress versions before 5.7.
+* Dev - WPFactory Key Manager - Library updated (to v1.1.3).
 
 = 2.3.1 - 24/12/2026 =
 * Dev - Admin - Settings page: Sections are grouped into two rows of tabs. The settings are the same.
