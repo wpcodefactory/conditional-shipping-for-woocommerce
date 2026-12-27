@@ -2,7 +2,7 @@
 /**
  * WPFactory Conditional Shipping for WooCommerce - Hooks Class
  *
- * @version 2.2.0
+ * @version 2.3.2
  * @since   1.7.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Hooks' ) ) :
 	/**
 	 * Alg_WC_Conditional_Shipping_Hooks class.
 	 *
-	 * @version 2.2.0
+	 * @version 2.3.2
 	 * @since   1.7.0
 	 */
 	class Alg_WC_Conditional_Shipping_Hooks {
@@ -262,18 +262,17 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Hooks' ) ) :
 		/**
 		 * Get notices for the hidden shipping methods.
 		 *
-		 * @version 2.3.0
+		 * @version 2.3.2
 		 * @since   2.3.0
 		 *
 		 * @return array
 		 */
 		public function get_notices() {
-			$notices      = array();
-			$session_data = ( WC()->session ? WC()->session->get( 'alg_wc_conditional_shipping_data', array() ) : array() );
+			$notices = array();
 
-			if ( ! empty( $session_data['unset'] ) ) {
+			foreach ( $this->get_hidden_rates() as $hidden_rates ) {
 
-				foreach ( $session_data['unset'] as $rate_key => $rate_data ) {
+				foreach ( $hidden_rates as $rate_key => $rate_data ) {
 
 					if (
 					empty( $rate_data['rate'] ) ||
@@ -296,13 +295,33 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Hooks' ) ) :
 							'%shipping_method%' => ( $rate_data['rate']->label ?? '' ),
 						);
 
-						$notices[] = str_replace( array_keys( $placeholders ), $placeholders, $notice['content'] );
+						// A method that is hidden in several packages by the same condition has one notice.
+						$notices[ $rate_key . '|' . $rate_data['hide_condition'] ] = str_replace( array_keys( $placeholders ), $placeholders, $notice['content'] );
 
 					}
 				}
 			}
 
-			return $notices;
+			return array_values( $notices );
+		}
+
+		/**
+		 * Get hidden rates.
+		 *
+		 * WooCommerce calculates only the packages that have changed, so the hidden rates are stored for each package.
+		 *
+		 * @version 2.3.2
+		 * @since   2.3.2
+		 *
+		 * @return array Hidden rates, by package key.
+		 */
+		protected function get_hidden_rates() {
+			$session_data = ( WC()->session ? WC()->session->get( 'alg_wc_conditional_shipping_data', array() ) : array() );
+			if ( isset( $session_data['unset_by_package'] ) ) {
+				// Packages that are not in the cart anymore are skipped.
+				return ( ! empty( $this->packages ) ? array_intersect_key( $session_data['unset_by_package'], $this->packages ) : $session_data['unset_by_package'] );
+			}
+			return ( ! empty( $session_data['unset'] ) ? array( $session_data['unset'] ) : array() );
 		}
 
 		/**
@@ -461,7 +480,7 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Hooks' ) ) :
 		/**
 		 * Available shipping methods.
 		 *
-		 * @version 2.3.0
+		 * @version 2.3.2
 		 * @since   1.0.0
 		 *
 		 * @param array $rates   Rates.
@@ -496,6 +515,16 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Hooks' ) ) :
 			if ( WC()->session ) {
 				$session_data          = WC()->session->get( 'alg_wc_conditional_shipping_data', array() );
 				$session_data['unset'] = $unset;
+				$package_keys          = $this->get_package_keys( $package );
+				if ( ! empty( $package_keys ) ) {
+					$session_data['unset_by_package'] = array_replace(
+						array_intersect_key( $session_data['unset_by_package'] ?? array(), $this->packages ),
+						array_fill_keys( $package_keys, $unset )
+					);
+				} else {
+					// Not a package of the cart: only the last one is known.
+					unset( $session_data['unset_by_package'] );
+				}
 				WC()->session->set( 'alg_wc_conditional_shipping_data', $session_data );
 
 				$this->remember_hidden_chosen( $unset, $package );

@@ -2,7 +2,7 @@
 /**
  * WPFactory Conditional Shipping for WooCommerce - Settings
  *
- * @version 2.3.1
+ * @version 2.3.2
  * @since   1.0.0
  *
  * @author WPFactory
@@ -17,7 +17,7 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Settings' ) ) :
 	/**
 	 * Alg_WC_Conditional_Shipping_Settings class.
 	 *
-	 * @version 2.3.1
+	 * @version 2.3.2
 	 * @since   1.0.0
 	 */
 	class Alg_WC_Conditional_Shipping_Settings extends WC_Settings_Page {
@@ -35,7 +35,7 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Settings' ) ) :
 		/**
 		 * Constructor.
 		 *
-		 * @version 2.3.0
+		 * @version 2.3.2
 		 * @since   1.0.0
 		 *
 		 * @todo (dev) `width:100%;`?
@@ -61,6 +61,34 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Settings' ) ) :
 			add_action( 'all_admin_notices', array( $this, 'output_header' ), 1 );
 			add_action( 'woocommerce_admin_field_alg_wc_cs_card_start', array( $this, 'output_card_start' ) );
 			add_action( 'woocommerce_admin_field_alg_wc_cs_card_end', array( $this, 'output_card_end' ) );
+
+			// Save.
+			add_filter( 'woocommerce_admin_settings_sanitize_option', array( $this, 'keep_zero_in_multiselect' ), 10, 3 );
+		}
+
+		/**
+		 * Keep the "0" choice of a multiselect field, i.e., "No shipping class". WooCommerce removes it when it saves the settings.
+		 *
+		 * @version 2.3.2
+		 * @since   2.3.2
+		 *
+		 * @param mixed $value     Value.
+		 * @param array $option    Option.
+		 * @param mixed $raw_value Posted value.
+		 *
+		 * @return mixed
+		 */
+		public function keep_zero_in_multiselect( $value, $option, $raw_value ) {
+			if (
+				isset( $option['type'], $option['id'], $option['options'][0] ) &&
+				'multiselect' === $option['type'] &&
+				0 === strpos( $option['id'], 'wpjup_wc_cond_shipping_' ) &&
+				is_array( $raw_value ) &&
+				in_array( '0', $raw_value, true )
+			) {
+				$value = array_merge( array( '0' ), array_values( (array) $value ) );
+			}
+			return $value;
 		}
 
 		/**
@@ -129,7 +157,7 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Settings' ) ) :
 		 *
 		 * The `wpfam-woocommerce-layout__header` class is needed by the script of the WPFactory menu library.
 		 *
-		 * @version 2.3.1
+		 * @version 2.3.2
 		 * @since   2.3.0
 		 */
 		public function output_header() {
@@ -181,8 +209,10 @@ if ( ! class_exists( 'Alg_WC_Conditional_Shipping_Settings' ) ) :
 						</nav>
 					<?php endif; ?>
 					<?php
-					// Phones: each row of tabs starts at the open tab.
-					wp_print_inline_script_tag( "document.querySelectorAll( '.alg-wc-cs-header nav' ).forEach( function ( tabs ) { var tab = tabs.querySelector( '.current' ); if ( tab && tabs.scrollWidth > tabs.clientWidth ) { tab.scrollIntoView( { block: 'nearest', inline: 'center' } ); } } );" );
+					// Phones: each row of tabs starts at the open tab. Needs WordPress 5.7.
+					if ( function_exists( 'wp_print_inline_script_tag' ) ) {
+						wp_print_inline_script_tag( "document.querySelectorAll( '.alg-wc-cs-header nav' ).forEach( function ( tabs ) { var tab = tabs.querySelector( '.current' ); if ( tab && tabs.scrollWidth > tabs.clientWidth ) { tab.scrollIntoView( { block: 'nearest', inline: 'center' } ); } } );" );
+					}
 					?>
 				<?php endif; ?>
 			</div>
